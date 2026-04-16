@@ -1,0 +1,507 @@
+/* ---- Base / theme ---- */
+:root{
+    --bg: #f6f8f5;
+    --card: #ffffff;
+    --text: #122016;
+    --muted: #5f6b63;
+    --border: #e6ebe6;
+
+    --green: #1f7a3a;
+    --green-2: #2ea44f;
+    --orange: #ff8a00;
+    --shadow: 0 10px 30px rgba(18, 32, 22, 0.08);
+    --radius: 18px;
+}
+
+*{ box-sizing: border-box; }
+
+body{
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    background: radial-gradient(1200px 600px at 20% 0%, #eaf6ee 0%, var(--bg) 55%) fixed;
+    color: var(--text);
+}
+
+a{ color: inherit; }
+
+.container{
+    width: min(1400px, 96vw);
+    margin: 28px auto;
+    padding: 0 24px 40px;
+}
+
+.topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom: 16px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo{
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-2) 100%);
+    display:grid;
+    place-items:center;
+    box-shadow: var(--shadow);
+}
+
+.logo svg{ display:block; }
+
+.brand h1{
+    font-size: 18px;
+    margin: 0;
+    letter-spacing: .2px;
+}
+
+.brand p{
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+@media (max-width: 900px){
+    .grid{ grid-template-columns: 1fr; }
+}
+
+/* ---- Cards ---- */
+.card{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px;
+}
+
+.card h3{
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    letter-spacing: .2px;
+}
+
+.subtle{
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* ---- Inputs ---- */
+.label{
+    display:block;
+    margin: 10px 0 6px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.input, .textarea{
+    width:100%;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 14px;
+    outline: none;
+    background: #fbfcfb;
+}
+
+.textarea{ resize: vertical; min-height: 110px; }
+
+.input:focus, .textarea:focus{
+    border-color: rgba(31, 122, 58, .45);
+    box-shadow: 0 0 0 4px rgba(31, 122, 58, .12);
+}
+
+/* ---- Buttons ---- */
+.btn{
+    border: none;
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-weight: 600;
+    cursor:pointer;
+}
+
+.btn-primary{
+    width: 100%;
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-2) 100%);
+    color: white;
+    box-shadow: 0 10px 22px rgba(31, 122, 58, .22);
+}
+
+.btn-primary:hover{ filter: brightness(1.03); }
+
+.btn-ghost{
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(255, 138, 0, .12);
+    border: 1px solid rgba(255, 138, 0, .25);
+    color: #7a3f00;
+}
+
+/* ---- Chat ---- */
+.chatBox{
+    background: #f3f7f4;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    min-height: 260px;
+    max-height: 280px;
+    overflow-y: auto;
+    display: grid;
+    gap: 10px;
+}
+
+.bubble{
+    padding: 10px 12px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: white;
+    max-width: 88%;
+    white-space: pre-wrap;
+    line-height: 1.25rem;
+    font-size: 13px;
+}
+
+.bubble.user{
+    justify-self: end;
+    background: linear-gradient(180deg, #e5f7ff 0%, #d7f0ff 100%);
+    border-color: rgba(0, 137, 255, .18);
+}
+
+.bubble.ai{
+    justify-self: start;
+    background: white;
+}
+
+/* ---- Table ---- */
+.tableWrap{
+    overflow: hidden;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+table{
+    width:100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td{
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+th{
+    text-align:left;
+    font-size: 12px;
+    color: var(--muted);
+    background: #fafcfb;
+}
+
+td.right, th.right{ text-align:right; }
+
+.rowCheapest{
+    background: rgba(46, 164, 79, .08);
+}
+
+/* ---- Breakdown ---- */
+.breakGrid{
+    display:grid;
+    gap: 12px;
+}
+
+.storeCard{
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    background: #fff;
+}
+
+.storeHead{
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    gap: 10px;
+}
+
+.kv{
+    display:flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 13px;
+    border-bottom: 1px dashed rgba(230,235,230,.9);
+}
+
+.kv:last-child{ border-bottom: none; }
+
+.missing{
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* ---- Login page ---- */
+.center{
+    min-height: 100vh;
+    display:grid;
+    place-items:center;
+    padding: 24px;
+}
+
+.loginCard{
+    width: 440px;
+    max-width: 95vw;
+}
+
+.error{
+    color: #b42318;
+    background: rgba(180, 35, 24, .08);
+    border: 1px solid rgba(180, 35, 24, .18);
+    padding: 10px 12px;
+    border-radius: 14px;
+    font-size: 13px;
+}
+
+/* --- Modal + blur (added for checkout popup) --- */
+.pageBlur {
+    filter: blur(6px);
+    transform: scale(0.995);
+    transition: filter 160ms ease, transform 160ms ease;
+}
+
+.modalOverlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 18, 12, 0.42);
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    z-index: 9999;
+}
+
+.modal{
+    width: min(920px, 96vw);
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 30px 90px rgba(0,0,0,0.25);
+    padding: 16px;
+}
+
+.modalHeader{
+    display:flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.modalTitle{
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: .2px;
+}
+
+.modalGrid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+@media (max-width: 900px){
+    .modalGrid{ grid-template-columns: 1fr; }
+}
+
+.modalFooter{
+    margin-top: 14px;
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+}
+
+.successModal{
+    width: min(420px, 92vw);
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 30px 90px rgba(0,0,0,0.25);
+    padding: 18px;
+    display: grid;
+    justify-items: center;
+}
+
+.tickCircle{
+    width: 72px;
+    height: 72px;
+    border-radius: 999px;
+    background: rgba(46, 164, 79, 0.14);
+    border: 2px solid rgba(46, 164, 79, 0.35);
+    display: grid;
+    place-items: center;
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--green);
+}
+
+/* ===== Dark mode (Twitter-ish) ===== */
+body.dark{
+    color-scheme: dark;
+
+    /* Theme tokens */
+    --bg: #15202b;            /* Twitter background */
+    --card: #192734;          /* surfaces */
+    --card-2: #22303c;        /* raised surfaces */
+    --text: #e7e9ea;          /* primary text */
+    --muted: #8b98a5;         /* secondary text */
+    --border: rgba(255,255,255,0.12);
+
+    --shadow: 0 14px 50px rgba(0,0,0,0.55);
+}
+
+/* Background + base text */
+body.dark{
+    background: var(--bg) !important;
+    color: var(--text);
+}
+
+/* Cards + containers */
+body.dark .card,
+body.dark .storeCard,
+body.dark .modal,
+body.dark .successModal{
+    background: var(--card);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+/* Slightly raised areas */
+body.dark .tableWrap,
+body.dark table,
+body.dark .chatBox{
+    background: var(--card-2);
+    border-color: var(--border);
+}
+
+/* Table header / rows */
+body.dark th{
+    background: rgba(255,255,255,0.04) !important;
+    color: var(--muted) !important;
+    border-bottom-color: var(--border) !important;
+}
+body.dark td{
+    border-bottom-color: var(--border) !important;
+}
+body.dark .rowCheapest{
+    background: rgba(29,155,240,0.10) !important; /* twitter blue tint */
+}
+
+/* Subtle/muted text */
+body.dark .subtle,
+body.dark .missing,
+body.dark .brand p{
+    color: var(--muted) !important;
+}
+
+/* Inputs */
+body.dark .input,
+body.dark .textarea{
+    background: rgba(255,255,255,0.06) !important;
+    border-color: var(--border) !important;
+    color: var(--text) !important;
+}
+body.dark .input::placeholder,
+body.dark .textarea::placeholder{
+    color: rgba(231,233,234,0.55) !important;
+}
+body.dark .input:focus,
+body.dark .textarea:focus{
+    border-color: rgba(29,155,240,0.55) !important;           /* twitter blue */
+    box-shadow: 0 0 0 4px rgba(29,155,240,0.18) !important;
+}
+
+/* Buttons */
+body.dark .btn-ghost{
+    background: rgba(255,255,255,0.05) !important;
+    border-color: var(--border) !important;
+    color: var(--text) !important;
+}
+body.dark .btn-ghost:hover{
+    background: rgba(255,255,255,0.08) !important;
+}
+
+/* Primary button can stay green (brand), but make it pop on dark */
+body.dark .btn-primary{
+    box-shadow: 0 12px 28px rgba(46,164,79,0.25) !important;
+}
+
+/* Links */
+body.dark a{
+    color: #1d9bf0; /* twitter blue */
+}
+body.dark a:hover{
+    filter: brightness(1.15);
+}
+
+/* Badges (your original badge text was dark brown, hard to read in dark) */
+body.dark .badge{
+    background: rgba(29,155,240,0.14) !important;
+    border-color: rgba(29,155,240,0.25) !important;
+    color: var(--text) !important;
+}
+
+/* Chat bubbles */
+body.dark .bubble{
+    background: rgba(255,255,255,0.06) !important;
+    border-color: var(--border) !important;
+    color: var(--text) !important;
+}
+body.dark .bubble.ai{
+    background: rgba(255,255,255,0.05) !important;
+}
+body.dark .bubble.user{
+    background: rgba(29,155,240,0.20) !important;
+    border-color: rgba(29,155,240,0.28) !important;
+}
+
+/* Errors */
+body.dark .error{
+    background: rgba(244,33,46,0.12) !important;
+    border-color: rgba(244,33,46,0.28) !important;
+    color: #ffb3b8 !important;
+}
+
+/* Modal overlay */
+body.dark .modalOverlay{
+    background: rgba(0,0,0,0.55) !important;
+}
+
+/* Theme toggle itself */
+body.dark .themeToggle{
+    background: rgba(255,255,255,0.06) !important;
+    border-color: var(--border) !important;
+    color: var(--text) !important;
+}
